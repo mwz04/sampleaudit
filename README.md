@@ -1,8 +1,16 @@
 # sampleaudit
 
-`sampleaudit` compares the observations used by fitted `lm()` and `glm()` models. It reports sample membership by observation ID, summarizes pairwise overlap, and draws a Jaccard heatmap using base R graphics. It needs no add-on packages.
+Researchers often compare regression models with different specifications, but the models may not be estimated on the same observations. Differences in missing-data patterns, sample restrictions, and estimation settings can change which cases are included. Two models may therefore have the same sample size but contain different observations.
 
-From the directory containing `sampleaudit/`, install with `R CMD INSTALL sampleaudit`.
+This matters when interpreting changes in estimated coefficients across specifications. Such changes may reflect differences in the model itself, changes in the estimation sample, or both.
+
+sampleaudit compares the observations used by fitted lm() and glm() models. It reports sample membership by observation ID, summarizes pairwise overlap, and produces a Jaccard heatmap using base R graphics. The package has no additional dependencies.
+
+## Installation
+
+From the directory containing sampleaudit/, run:
+
+R CMD INSTALL sampleaudit
 
 ## Give each observation a stable ID
 
