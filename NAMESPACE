@@ -1,0 +1,6 @@
+export(compare_samples)
+export(sample_ids)
+S3method(plot,sampleaudit)
+S3method(print,sampleaudit)
+S3method(summary,sampleaudit)
+importFrom(graphics,plot)
