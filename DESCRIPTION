@@ -2,7 +2,7 @@ Package: sampleaudit
 Title: Compare Regression Estimation Samples
 Version: 0.1.0
 Authors@R: person("Wanze", "Ma", email = "wanze.ma@duke.edu",
-    role = c("aut", "cre"))
+    role = c("aut", "cre", "cph"))
 Description: Compare the observations used in fitted linear and generalized
     linear models. Align models by observation identifiers, inspect sample
     membership, and summarize and plot pairwise sample overlap.
