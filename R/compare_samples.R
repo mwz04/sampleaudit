@@ -1,12 +1,14 @@
-compare_samples <- function(models, reference_ids = NULL) {
-  labels <- names(models)
-  if (!is.list(models) || length(models) < 2L || is.null(labels) ||
-      anyNA(labels) || any(!nzchar(trimws(labels))) || anyDuplicated(labels)) {
-    stop("Provide a list of at least two models with unique, nonblank names.",
-         call. = FALSE)
+compare_samples <- function(models, reference_ids = NULL, data = NULL, id = NULL) {
+  labels <- model_labels(models)
+  per_model <- is.list(data) && !is.data.frame(data)
+  if (per_model && (is.null(names(data)) || anyDuplicated(names(data)) ||
+                    !all(names(data) %in% labels))) {
+    stop("Name each original data frame for its corresponding model.", call. = FALSE)
   }
-
-  samples <- lapply(models, sample_ids)
+  samples <- lapply(labels, function(label) {
+    model_data <- if (per_model) data[[label]] else data
+    sample_ids(models[[label]], data = model_data, id = id)
+  })
   used_ids <- unique(as.character(unlist(samples, use.names = FALSE)))
   if (is.null(reference_ids)) {
     reference_ids <- used_ids
@@ -45,6 +47,16 @@ compare_samples <- function(models, reference_ids = NULL) {
 
   structure(list(membership = membership, sample_sizes = sample_sizes,
                  pairwise = pairwise), class = "sampleaudit")
+}
+
+model_labels <- function(models) {
+  labels <- names(models)
+  if (!is.list(models) || length(models) < 2L || is.null(labels) ||
+      anyNA(labels) || any(!nzchar(trimws(labels))) || anyDuplicated(labels)) {
+    stop("Provide a list of at least two models with unique, nonblank names.",
+         call. = FALSE)
+  }
+  labels
 }
 
 overlap_ratio <- function(shared, total) {

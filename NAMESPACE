@@ -1,4 +1,6 @@
 export(compare_samples)
+export(prepare_audit_data)
+export(refit_common)
 export(sample_ids)
 S3method(plot,sampleaudit)
 S3method(print,sampleaudit)

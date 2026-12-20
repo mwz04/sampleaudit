@@ -1,11 +1,15 @@
 Package: sampleaudit
 Title: Compare Regression Estimation Samples
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: person("Wanze", "Ma", email = "wanze.ma@duke.edu",
     role = c("aut", "cre", "cph"))
-Description: Compare the observations used in fitted linear and generalized
-    linear models. Align models by observation identifiers, inspect sample
-    membership, and summarize and plot pairwise sample overlap.
+Description: Compare the observations used in fitted linear, generalized
+    linear, and fixed-effects linear models. Align models by observation
+    identifiers, summarize and plot pairwise sample overlap, and refit linear
+    and generalized linear models on common observations.
 License: MIT + file LICENSE
 Encoding: UTF-8
-Imports: grDevices, graphics
+Imports: grDevices, graphics, stats, utils
+Suggests: fixest
+URL: https://github.com/mwz04/sampleaudit
+BugReports: https://github.com/mwz04/sampleaudit/issues

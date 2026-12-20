@@ -5,7 +5,7 @@
 \alias{summary.sampleaudit}
 \title{Compare the estimation samples of fitted regressions}
 \usage{
-compare_samples(models, reference_ids = NULL)
+compare_samples(models, reference_ids = NULL, data = NULL, id = NULL)
 
 \method{print}{sampleaudit}(x, ...)
 
@@ -14,11 +14,17 @@ compare_samples(models, reference_ids = NULL)
 \method{plot}{sampleaudit}(x, main = "Estimation sample overlap (Jaccard)", ...)
 }
 \arguments{
-  \item{models}{A named list of at least two fitted \code{lm} or \code{glm}
-  models with saved model frames and stable observation IDs as row names.
-  See \code{\link{sample_ids}}.}
+  \item{models}{A named list of at least two fitted \code{lm}, \code{glm},
+  or \code{fixest::feols()} models with stable observation IDs.
+  See \code{\link{sample_ids}} for the fitted data requirements.}
   \item{reference_ids}{Optional character vector of unique observation IDs
   containing all used IDs. Defaults to the union of the estimation samples.}
+  \item{data}{Original input for \code{feols} fits. Supply one data frame
+  if those fits used the same data and row order, or a list of data frames
+  named for the corresponding models. See \code{\link{sample_ids}}.}
+  \item{id}{Optional ID column names for \code{feols} inputs. For mixed
+  model types, use the same columns to prepare the \code{lm} and \code{glm}
+  data before fitting.}
   \item{x, object}{A result from \code{compare_samples()}.}
   \item{main}{Title of the Jaccard heatmap.}
   \item{...}{Additional arguments for \code{print.data.frame()} or
@@ -47,6 +53,7 @@ An object of class \code{sampleaudit} with these components:
 \code{summary()} returns the sample sizes and pairwise table. The print
 and plot methods return the comparison invisibly.
 }
+\seealso{\code{\link{prepare_audit_data}}, \code{\link{refit_common}}}
 \examples{
 d <- data.frame(y = c(3, 2, 5, 4, 7),
                 a = c(NA, 2, 3, 4, 5), b = c(1, NA, 3, 4, 5),
